@@ -1,0 +1,55 @@
+# Rust
+/target/
+Cargo.lock
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+ENV/
+.eggs/
+*.egg-info/
+*.egg
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Generated gRPC code
+services/common/*_pb2.py
+services/common/*_pb2_grpc.py
+
+# Config (keep example, ignore actual)
+config/config.toml
+config/*.local.toml
+
+# Environment and secrets
+.env
+.env.*
+*.pem
+*.key
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Audio/model files (large)
+*.wav
+*.mp3
+*.bin
+*.pt
+*.onnx
+models/

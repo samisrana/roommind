@@ -1,0 +1,31 @@
+# roommind configuration example
+# Copy this to config.toml and adjust values
+
+[core]
+# gRPC server port for the Rust core
+port = 50050
+log_level = "info"
+
+[services.speech]
+# Address of the speech gRPC service
+address = "127.0.0.1:50051"
+# Speech recognition backend: "whisper", "vosk", "google", "azure"
+backend = "whisper"
+# Whisper model size: "tiny", "base", "small", "medium", "large"
+whisper_model = "base"
+
+[services.llm]
+# Address of the LLM gRPC service
+address = "127.0.0.1:50052"
+# LLM provider: "openai", "anthropic", "local"
+provider = "openai"
+model = "gpt-4"
+
+[audio]
+# Audio input device (leave empty for default)
+input_device = ""
+sample_rate = 16000
+channels = 1
+
+[devices]
+# Room automation device configurations will go here

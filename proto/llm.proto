@@ -1,0 +1,59 @@
+syntax = "proto3";
+
+package roommind.llm;
+
+// LLM service handles natural language understanding and generation
+service LLMService {
+  // Process a voice command into structured actions
+  rpc ProcessCommand(CommandRequest) returns (CommandResponse);
+
+  // Generate a natural language response
+  rpc GenerateResponse(GenerateRequest) returns (GenerateResponse);
+
+  // Stream a response for longer generations
+  rpc GenerateResponseStream(GenerateRequest) returns (stream GenerateChunk);
+}
+
+message CommandRequest {
+  string text = 1;
+  repeated DeviceState device_context = 2;
+  string room_context = 3;
+}
+
+message CommandResponse {
+  string intent = 1;  // e.g., "turn_on", "set_temperature", "query_status"
+  repeated ActionParameter parameters = 2;
+  float confidence = 3;
+  string raw_interpretation = 4;
+}
+
+message ActionParameter {
+  string name = 1;
+  string value = 2;
+}
+
+message DeviceState {
+  string device_id = 1;
+  string device_type = 2;
+  string state = 3;
+}
+
+message GenerateRequest {
+  string prompt = 1;
+  repeated Message history = 2;
+  string system_context = 3;
+}
+
+message Message {
+  string role = 1;  // "user", "assistant", "system"
+  string content = 2;
+}
+
+message GenerateResponse {
+  string text = 1;
+}
+
+message GenerateChunk {
+  string text = 1;
+  bool is_final = 2;
+}

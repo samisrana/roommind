@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+package roommind.speech;
+
+// Speech service handles audio transcription and synthesis
+service SpeechService {
+  // Transcribe audio to text
+  rpc Transcribe(TranscribeRequest) returns (TranscribeResponse);
+
+  // Stream audio for real-time transcription
+  rpc TranscribeStream(stream AudioChunk) returns (stream TranscriptChunk);
+
+  // Convert text to speech audio
+  rpc Synthesize(SynthesizeRequest) returns (SynthesizeResponse);
+}
+
+message TranscribeRequest {
+  bytes audio_data = 1;
+  string format = 2;  // "wav", "mp3", etc.
+  string language = 3;  // optional language hint
+}
+
+message TranscribeResponse {
+  string text = 1;
+  float confidence = 2;
+  string language = 3;
+}
+
+message AudioChunk {
+  bytes data = 1;
+  bool is_final = 2;
+}
+
+message TranscriptChunk {
+  string text = 1;
+  bool is_final = 2;
+  float confidence = 3;
+}
+
+message SynthesizeRequest {
+  string text = 1;
+  string voice = 2;  // voice identifier
+  float speed = 3;   // speech rate multiplier
+}
+
+message SynthesizeResponse {
+  bytes audio_data = 1;
+  string format = 2;
+}
